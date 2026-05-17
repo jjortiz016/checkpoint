@@ -1,10 +1,10 @@
 # Checkpoint
-Proyecto CheckPoint programa Ficha: 3335993 - PROGRAMACION DE APLICACIONES Y SERVICIOS PARA LA NUBE
+Proyecto CheckPoint programa Ficha: 3335993 - PROGRAMACION DE APLICACIONES Y SERVICIOS PARA LA NUBE Intructor Nelson Serrano Incapie
 ## Tecnologia
 node.js v.24.11.1
 
 ## Contenido
-directorio API-REST que contiente api rest en node js que conecta un servidor local MongoDB
+Directorio API-REST que contiente api rest en node js que conecta un servidor local MongoDB
 
 ## Dependencias utilizadas
 body-parser
@@ -18,6 +18,7 @@ nodemon
 ## Rutas para prueba de POSTMAN
 ### Crear proveedor
  metodo POST http://localhost:3000/api/proveedores
+ 
  ejemplo:
 
   {
