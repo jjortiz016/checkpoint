@@ -23,8 +23,8 @@ proveedorCtrl.getProveedores = async (req, res) => {
 proveedorCtrl.getProveedorById = async (req, res) => {
     try{
         const{id} = req.params;
-        const proveedor = await proveedor.findById(id);
-        res.status(200).json(proveedor);
+        const proveedorEncontrado = await proveedor.findById(id);
+        res.status(200).json(proveedorEncontrado);
     }
      catch(error){
         res.status(500).json({error: error.message});
@@ -38,9 +38,16 @@ proveedorCtrl.getProveedorById = async (req, res) => {
  proveedorCtrl.createProveedores = async (req, res) => {
 
     try{
-        const nuevoProveedor = new proveedor(req.body);
-        await nuevoProveedor.save();
-        res.status(201).json(nuevoProveedor);
+        if (Array.isArray(req.body)) {
+            // Si req.body es un array, inserta múltiples documentos
+            const nuevosProveedores = await proveedor.insertMany(req.body);
+            res.status(201).json(nuevosProveedores);
+        } else {
+            // Si req.body es un objeto, inserta un solo documento
+            const nuevoProveedor = new proveedor(req.body);
+            await nuevoProveedor.save();
+            res.status(201).json(nuevoProveedor);
+        }
     }catch(error){
         res.status(400).json({error: error.message});
     
@@ -51,7 +58,7 @@ proveedorCtrl.getProveedorById = async (req, res) => {
 proveedorCtrl.updateProveedor = async (req, res) => {     
     try{
         const{id} = req.params;
-        const proveedorActualizado = await proveedor.findByIdAndUpdate(id, req.body);
+        const proveedorActualizado = await proveedor.findByIdAndUpdate(id, req.body, { new: true, runValidators: true }); // se utiliza new:true para que devuelva el nuevo objeto modificado  y no el anterior
 
         if(!proveedorActualizado){
              return res.status(404).json({error: 'Proveedor no encontrado'});
@@ -59,7 +66,7 @@ proveedorCtrl.updateProveedor = async (req, res) => {
         }
        res.status(200).json(proveedorActualizado);
         
-    }catch{
+    }catch(error){
         res.status(500).json({error: error.message});
     }
 };
@@ -72,9 +79,10 @@ proveedorCtrl.deleteProveedor = async (req, res) => {
                 const{id} = req.params;
                 const proveedorEliminado = await proveedor.findByIdAndDelete(id);      
                 if(!proveedorEliminado){
-                    return req.status(404).json({error: 'Proveedor no encontrado'});
+                    return res.status(404).json({error: 'Proveedor no encontrado'});
                     
                 }
+                res.status(200).json({message: 'Proveedor eliminado'});
             }catch (error){
                 res.status(500).json({error: error.message});
             }

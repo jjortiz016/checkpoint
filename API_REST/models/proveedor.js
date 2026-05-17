@@ -2,39 +2,39 @@ const mongoose = require('mongoose');
 const ProveedorSchema = mongoose.Schema({
      codigo:{
         type: String,
-        require: true
+        required: true
      },
      nombreComercial:{
         type: String,
-        require: true
+        required: true
      },
      nit:{
         type: String,
-        require: true
+        required: true
      }, 
      digito_verificacion:{
         type: String,
-        require: true
+        required: true
      },
      direccion:{
         type: String,
-        require: true
+        required: true
      },
      telefono:{
         type: String,
-        require: true
+        required: true
      },
      email:{
         type: String,
-        require: true
+        required: true
      },
      contactoProveedor:{
         type: String,
-        require: true
+        required: true
      },
      ActividadEconomica:{
         type : String,
-        require: true
+        required: true
      },
      fecha_creacion:{
         type: Date,
@@ -44,4 +44,3 @@ const ProveedorSchema = mongoose.Schema({
 });
 
 module.exports = mongoose.model('Proveedor', ProveedorSchema);
-

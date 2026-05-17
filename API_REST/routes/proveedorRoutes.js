@@ -13,4 +13,6 @@ router.get('/:id', proveedorCtrl.getProveedorById);// obtiene un único empleado
 
 router.put('/:id', proveedorCtrl.updateProveedor); //Actualizar datos (uno a la vez)
 
+router.delete('/:id', proveedorCtrl.deleteProveedor); // Eliminar proveedor
+
 module.exports = router;
