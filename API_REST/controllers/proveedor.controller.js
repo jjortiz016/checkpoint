@@ -58,7 +58,7 @@ proveedorCtrl.getProveedorById = async (req, res) => {
 proveedorCtrl.updateProveedor = async (req, res) => {     
     try{
         const{id} = req.params;
-        const proveedorActualizado = await proveedor.findByIdAndUpdate(id, req.body, { new: true, runValidators: true }); // se utiliza new:true para que devuelva el nuevo objeto modificado  y no el anterior
+        const proveedorActualizado = await proveedor.findByIdAndUpdate(id, req.body, { new: true, runValidators: true }); // se utiliza new:true para que devuelva el nuevo objeto modificado  y no el anterior que estaba
 
         if(!proveedorActualizado){
              return res.status(404).json({error: 'Proveedor no encontrado'});
