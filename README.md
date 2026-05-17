@@ -3,10 +3,10 @@ Proyecto CheckPoint programa Ficha: 3335993 - PROGRAMACION DE APLICACIONES Y SER
 ## Tecnologia
 node.js v.24.11.1
 
-##Contenido
+## Contenido
 directorio API-REST que contiente api rest en node js que conecta un servidor local MongoDB
 
-##Dependencias utilizadas
+## Dependencias utilizadas
 body-parser
 cors
 express
@@ -19,6 +19,7 @@ nodemon
 ### Crear proveedor
  metodo POST http://localhost:3000/api/proveedores
  ejemplo:
+
   {
     "codigo": "PROV-006",
     "nombreComercial": "Dotaciones e Indumentaria del Caribe",
@@ -42,8 +43,10 @@ Metodo DELETE http://localhost:3000/api/proveedores/:id
 
 ### Actualizar proveedor por id
 Metodo PUT http://localhost:3000/api/proveedores/:id
-Ejemplo: 
+
+Ejemplo:
 http://localhost:3000/api/proveedores/6a0a186d025b7b44d5eca163
+
 {
         "codigo": "PROV-004",
         "nombreComercial": "Comercializadora multialimentos LTDA",
