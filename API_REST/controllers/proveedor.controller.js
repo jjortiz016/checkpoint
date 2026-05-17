@@ -4,6 +4,8 @@ const proveeedorCtrl = {};
 
 //* METOODS**//
 
+
+// traer todos los proveedores
 proveeedorCtrl.getProveedores = async (req, res) => {
     
     
@@ -16,9 +18,24 @@ proveeedorCtrl.getProveedores = async (req, res) => {
 
 };  
 
+//traer proveedor un solo proveedor por id
+
+proveedorCtrl.getProveedorById = async (req, res) => {
+    try{
+        const{id} = req.params;
+        const proveedor = await proveedor.findById(id);
+        res.status(200).json(proveedor);
+    }
+     catch(error){
+        res.status(500).json({error: error.message});
+
+     }
+    }
 
 
-proveedorCtrl.createProveedores = async (req, res) => {
+    //crear proveedor
+
+ proveedorCtrl.createProveedores = async (req, res) => {
 
     try{
         const nuevoProveedor = new proveedor(req.body);
