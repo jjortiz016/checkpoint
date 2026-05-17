@@ -17,12 +17,10 @@ app.use(cors({origin: 'http://localhost:4200'}));
 
 // RUTAS TEMPORAL DE PRUEBA (Para verificar que Express está vivo)
 app.get('/', (req, res) => {
-    // Si accedes a http://localhost:4500/ en el navegador, verás este mensaje
+    // Si accedes a http://localhost:3000/ en el navegador, verás este mensaje
     res.send('¡Servidor Express Activo en el puerto ' + app.get('port') + '!');
 });
 
 app.listen(app.get('port'), () => {
     console.log('puerto de funcionamiento del servidor', app.get('port'));
 }); 
-
-
