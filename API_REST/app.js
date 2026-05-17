@@ -12,8 +12,10 @@ app.use(morgan('dev'));
 app.use(express.json()); // metodo que convierte el codigo  para que el servidor entienda el formato que bien del cliente
 app.use(cors({origin: 'http://localhost:4200'}));
 
-//rutas de nuestro servidor
-//app.use("/api/empleados", require('./routes/empleados.routes'));
+//rutas de globales de nuestro 
+const globalRoutes = require('./routes/index.js')
+app.use("/api", globalRoutes);
+
 
 // RUTAS TEMPORAL DE PRUEBA (Para verificar que Express está vivo)
 app.get('/', (req, res) => {

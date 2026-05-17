@@ -1,12 +1,12 @@
 const proveedor = require('../models/proveedor');
 
-const proveeedorCtrl = {};
+const proveedorCtrl = {};
 
 //* METOODS**//
 
 
 // traer todos los proveedores
-proveeedorCtrl.getProveedores = async (req, res) => {
+proveedorCtrl.getProveedores = async (req, res) => {
     
     
     try{
