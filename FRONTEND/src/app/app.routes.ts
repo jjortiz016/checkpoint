@@ -6,9 +6,10 @@ export const routes: Routes = [
     path: '',
     component: HomePage,
   },
-  /*{
-   path: 'proveedores',
-  },*/
+  {
+    path: 'proveedores',
+    loadChildren: () => import('./proveedores/proveedores.routes'),
+  },
   {
     path: '**',
     redirectTo: '',
