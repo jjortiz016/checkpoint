@@ -8,7 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'proveedores',
-    loadChildren: () => import('./proveedores/proveedores.routes'),
+    loadChildren: () => import('./proveedores/proveedores.routes'), // todo loque venga despues de proveedores lo maneja este archivo de rutas.
   },
   {
     path: '**',
