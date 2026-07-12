@@ -1,0 +1,5 @@
+.footer {
+  /* Elimina position: absolute y bottom: 0 */
+  width: 100%;
+  margin-top: auto; /* Esto empuja al footer hacia abajo si el contenedor es flex */
+}

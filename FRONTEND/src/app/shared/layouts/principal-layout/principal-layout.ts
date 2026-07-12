@@ -9,6 +9,8 @@ import { Footer } from "../../components/footer/footer";
   selector: 'app-principal-layout',
   imports: [RouterOutlet, Navbar, Footer],
   templateUrl: './principal-layout.html',
+  styleUrl: './principal-layout.css',
+
   
 })
 export class PrincipalLayout {}
