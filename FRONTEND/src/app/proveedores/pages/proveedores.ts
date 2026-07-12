@@ -4,6 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-proveedores',
   imports: [],
   templateUrl: './proveedores.html',
-  styleUrl: './proveedores.css',
+  styleUrl: './proveedores.css'
 })
 export class Proveedores {}
