@@ -3,9 +3,14 @@ import { Proveedores} from './pages/proveedores';
 
 export const proveedoresRoutes: Routes = [
   {
-    path: '',
+    path: 'proveedores',
     component: Proveedores,
   },
+  {
+    path: '**',
+    redirectTo: 'proveedores'
+  }
+
 ];
 
 export default proveedoresRoutes;
