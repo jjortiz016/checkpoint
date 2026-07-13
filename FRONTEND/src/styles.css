@@ -1,7 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 
-/*css para botones de comandos en el formulario*/
-
+/* Botones generales del formulario */
 .btn-group {
   display: flex;
   justify-content: flex-end; /* alinea a la derecha */
@@ -10,13 +9,15 @@
 }
 
 /* Ajusta la celda de acciones */
-th:last-child, td:last-child {
+th:last-child,
+td:last-child {
   text-align: center; /* centra el grupo */
   padding-right: 0; /* elimina espacio extra a la derecha */
   padding-left: 0; /* opcional: elimina espacio a la izquierda */
   width: 130px; /* ajusta según el tamaño de tus botones */
 }
-/*botones de la tabla*/
+
+/* Botones de la tabla */
 .btn-group-table {
   display: inline-flex;
   justify-content: center; /* centra los botones en la celda */
@@ -24,11 +25,13 @@ th:last-child, td:last-child {
   flex-wrap: nowrap; /* evita que se apilen */
 }
 
+/* 🔧 Ajuste para pantallas pequeñas */
 @media (max-width: 600px) {
-  .btn-group {
-    gap: 6px; /* ajusta el espacio en móviles */
+  .btn-group-table {
+    gap: 3px; /* reduce espacio entre botones */
   }
-  .btn-group .btn {
-    font-size: 13px; /* opcional: reduce tamaño */
+  .btn-group-table .btn {
+    padding: 0 8px; /* botones más compactos */
+    min-width: 32px; /* evita que se deformen */
   }
 }
