@@ -1,5 +1,8 @@
 
-<div class="container section">
+<div class="container section" style="margin-top: 50px;">
+  <div >
+        <h2 class="green-text">Datos del proveedor</h2>
+  </div>
   <div class="row">
     <form class="col s12">
       <div class="row">
@@ -54,6 +57,17 @@
           <input id="actividad_economica" type="text" class="validate" />
           <label for="actividad_economica">Actividad Economica</label>
         </div>
+      </div>
+
+      <div class="btn-group">
+         <button [routerLink] = "['proveeedor']" class="btn green" type="submit" name="action">Cancelar
+            <i class="material-icons left">arrow_back</i>
+       </button>
+       <button  class="btn blue darken-2" type="submit" name="action">Crear
+            <i class="material-icons right">done_all</i>
+       </button>
+
+       
       </div>
     </form>
   </div>
