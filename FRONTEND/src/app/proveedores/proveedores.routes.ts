@@ -11,6 +11,10 @@ export const proveedoresRoutes: Routes = [
     path: 'form-proveedor',
     component: FormProveedor,
   },
+  {
+    path: 'form-proveedor/:id',
+    component: FormProveedor,
+  },
 
  {
     path: '**',
