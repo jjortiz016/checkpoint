@@ -4,63 +4,63 @@
         <h2 class="green-text">Datos del proveedor</h2>
   </div>
   <div class="row">
-    <form class="col s12">
+    <form [formGroup]="formulario"  (ngSubmit)="saveProveedor()"class="col s12">
       <div class="row">
         <div class="input-field col s4">
-          <input id="codigo" type="text" class="validate" />
+          <input id="codigo" type="text" class="validate" formControlName="codigo" />
           <label for="codigo">Codigo</label>
         </div>
         <div class="input-field col s8">
-          <input id="nombreComercial" type="text" class="validate" />
+          <input id="nombreComercial" type="text" class="validate" formControlName="nombreComercial" />
           <label for="nombreComercial">Nombre Comercial</label>
         </div>
       </div>
       <div class="row">
         <div class="input-field col s8">
-          <input id="nit" type="text" class="validate" />
+          <input id="nit" type="text" class="validate" formControlName="nit" />
           <label for="nit">Nit</label>
         </div>
         <div class="input-field col s4">
-          <input id="digito_verificacion" type="text" class="validate" />
+          <input id="digito_verificacion" type="text" class="validate" formControlName="digito_verificacion" />
           <label for="digito_verificacion">Digito Verificacion</label>
         </div>
       </div>
 
       <div class="row">
         <div class="input-field col s12">
-          <input id="direccion" type="text" class="validate" />
+          <input id="direccion" type="text" class="validate" formControlName="direccion" />
           <label for="direccion">Dirección</label>
         </div>
       </div>
 
       <div class="row">
         <div class="input-field col s4">
-          <input id="telefono" type="text" class="validate" />
+          <input id="telefono" type="text" class="validate" formControlName="telefono" />
           <label for="telefono">Telefono</label>
         </div>
 
         <div class="input-field col s8">
-          <input id="email_inline" type="email" class="validate" />
+          <input id="email_inline" type="email" class="validate" formControlName="email" />
           <label for="email_inline">Email</label>
         </div>
       </div>
 
       <div class="row">
         <div class="input-field col s12">
-          <input id="contacto_proveedor" type="text" class="validate" />
+          <input id="contacto_proveedor" type="text" class="validate" formControlName="contactoProveedor" />
           <label for="contacto_proveedor">Nombre del contacto del proveedor</label>
         </div>
       </div>
 
       <div class="row">
         <div class="input-field col s12">
-          <input id="actividad_economica" type="text" class="validate" />
+          <input id="actividad_economica" type="text" class="validate" formControlName="ActividadEconomica" />
           <label for="actividad_economica">Actividad Economica</label>
         </div>
       </div>
 
       <div class="btn-group">
-         <button [routerLink] = "['proveeedor']" class="btn green" type="submit" name="action">Cancelar
+         <button [routerLink] = "['proveeedor']" class="btn green"  name="action">Cancelar
             <i class="material-icons left">arrow_back</i>
        </button>
        <button  class="btn blue darken-2" type="submit" name="action">Crear

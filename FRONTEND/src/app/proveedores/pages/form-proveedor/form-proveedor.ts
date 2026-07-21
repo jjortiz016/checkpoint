@@ -1,9 +1,67 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { Proveedor } from '../../interfaces/proveedor-inteface';
+import { ProveedoresService } from '../../services/proveedores-service';
+import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-form-proveedor',
-  imports: [RouterLink],
+  imports: [RouterLink, ReactiveFormsModule],
   templateUrl: './form-proveedor.html',
   styles: ``,
 })
-export class FormProveedor {}
+export class FormProveedor {
+  formulario: FormGroup;
+  editando = false;
+  proveeedorId: string = '';
+
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private proveedoresService: ProveedoresService,
+  ) {
+    this.formulario = this.fb.group({
+     // _id: [''],
+      codigo: ['', Validators.required],
+      nombreComercial: ['', Validators.required],
+      nit: ['', Validators.required],
+      digito_verificacion: [''],
+      direccion: ['', Validators.required],
+      telefono: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      contactoProveedor: [''],
+      ActividadEconomica: [''],
+    });
+  }
+
+  saveProveedor() {
+    if (this.editando == false) {
+      if (this.formulario.valid) {
+        const proveedor: Proveedor = this.formulario.value;
+        //delete proveedor._id;
+        this.proveedoresService.createProveedor(proveedor).subscribe({
+          next: () => {
+            Swal.fire({
+              title: 'Éxito',
+              text: 'Proveedor almacenado correctamente',
+              icon: 'success',
+              confirmButtonText: 'Aceptar',
+            }).then(() => {
+              this.router.navigate(['/proveedores']);
+            });
+          },
+          error: (err) => {
+            console.error(err);
+            Swal.fire({
+              title: 'Error',
+              text: 'No se pudo almacenar el proveedor',
+              icon: 'error',
+              confirmButtonText: 'Aceptar',
+            });
+          },
+        });
+      }
+    }
+  }
+}

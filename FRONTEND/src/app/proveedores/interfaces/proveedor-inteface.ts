@@ -1,5 +1,5 @@
 export interface Proveedor{
-  _id: string;
+  _id?: string;
   codigo: string;
   nombreComercial: string;
   nit: string;

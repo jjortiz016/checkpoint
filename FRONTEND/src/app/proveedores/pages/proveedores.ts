@@ -22,7 +22,7 @@ export class Proveedores implements OnInit {
   cargarProveedores() {
     this.proveedorService.getProveedores().subscribe(data => {
       this.proveedores = data;
-      console.log('proveedores', this.proveedores);
+      //console.log('proveedores', this.proveedores);
       this.cdr.detectChanges(); //la tabla no cargaba, para forzar a Angular a renderizar y actualizar la tabla tan pronto como lleguen los datos.
     });
   }
