@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute,Router, RouterLink } from '@angular/router';
 import { Proveedor } from '../../interfaces/proveedor-inteface';
 import { ProveedoresService } from '../../services/proveedores-service';
 import Swal from 'sweetalert2';
@@ -19,6 +19,7 @@ export class FormProveedor {
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private activatedRoute: ActivatedRoute,
     private proveedoresService: ProveedoresService,
   ) {
     this.formulario = this.fb.group({
@@ -33,6 +34,10 @@ export class FormProveedor {
       contactoProveedor: [''],
       ActividadEconomica: [''],
     });
+  }
+
+  ngOnInit(): void {
+    this.loadLoadProveedor();
   }
 
   saveProveedor() {
@@ -67,5 +72,25 @@ export class FormProveedor {
          return;
       }
     }
+  }
+
+  loadLoadProveedor(): void{
+    this.activatedRoute.params.subscribe((params) => {
+      this.proveeedorId = params['id'];
+      this.editando = true;
+      if(this.proveeedorId!=""){
+        this.proveedoresService.getProveedorByid(this.proveeedorId).subscribe({
+          next: (proveedor) => {
+            console.log("traidda del proveedor",proveedor);
+            this.formulario.patchValue(proveedor);
+          },
+          error: (err) => {
+            console.error(err);
+          },
+        });   
+      }
+    });
+
+    
   }
 }

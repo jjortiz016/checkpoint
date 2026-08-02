@@ -1,28 +1,30 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Proveedor } from '../interfaces/proveedor-inteface';
+import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
 export class ProveedoresService {
 private apiUrl = environment.apiUrl;
+private httpHeaders = new HttpHeaders({'Content-Type': 'application/json'});
   constructor(private http: HttpClient) {}
 
   getProveedores(){
     return this.http.get<Proveedor[]>(`${this.apiUrl}/api/proveedores`);
   }
   
-  getProveedorByid(id:string){
-    return this.http.get<Proveedor>(`${this.apiUrl}/api/proveedore/${id}`);
+  getProveedorByid(id:string):Observable<Proveedor>{
+    return this.http.get<Proveedor>(`${this.apiUrl}/api/proveedores/${id}`);
   }
 
   createProveedor(data:Proveedor){
-    return this.http.post(`${this.apiUrl}/api/proveedores`, data);
+    return this.http.post(`${this.apiUrl}/api/proveedores`, data, { headers: this.httpHeaders });
   }
 
   updateProveedor(id:string, data:Proveedor){
-    return this.http.put(`${this.apiUrl}/api/proveedores/${id}`, data);
+    return this.http.put(`${this.apiUrl}/api/proveedores/${id}`, data, { headers: this.httpHeaders });
   }
 
   deleteProveedor(id:string){
