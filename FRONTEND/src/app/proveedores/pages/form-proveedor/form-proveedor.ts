@@ -22,7 +22,7 @@ export class FormProveedor {
     private proveedoresService: ProveedoresService,
   ) {
     this.formulario = this.fb.group({
-     // _id: [''],
+      //_id: [''],
       codigo: ['', Validators.required],
       nombreComercial: ['', Validators.required],
       nit: ['', Validators.required],
@@ -61,6 +61,10 @@ export class FormProveedor {
             });
           },
         });
+      } else{
+         this.formulario.markAllAsTouched();
+
+         return;
       }
     }
   }
