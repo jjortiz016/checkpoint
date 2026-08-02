@@ -14,7 +14,7 @@ import Swal from 'sweetalert2';
 export class FormProveedor {
   formulario: FormGroup;
   editando = false;
-  proveeedorId: string = '';
+ proveeedorId: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -37,11 +37,11 @@ export class FormProveedor {
   }
 
   ngOnInit(): void {
-    this.loadLoadProveedor();
+    this.loadProveedor();
   }
 
   saveProveedor() {
-    if (this.editando == false) {
+    if (this.editando == false) { //si editando es false ejecuta el create
       if (this.formulario.valid) {
         const proveedor: Proveedor = this.formulario.value;
         //delete proveedor._id;
@@ -71,14 +71,52 @@ export class FormProveedor {
 
          return;
       }
+    }else{ // si el editando es true  ejecuta el update, el editando se pone en true si biene un parametro en la url
+      if (this.formulario.valid) {
+        const proveedor: Proveedor = this.formulario.value;
+        //delete proveedor._id;
+        this.proveedoresService.updateProveedor(this.proveeedorId,proveedor).subscribe({
+          next: () => {
+            Swal.fire({
+              title: 'Éxito',
+              text: 'Proveedor fue modificado  correctamente',
+              icon: 'success',
+              confirmButtonText: 'Aceptar',
+            }).then(() => {
+              this.router.navigate(['/proveedores']);
+            });
+          },
+          error: (err: any) => {
+            console.error(err);
+            Swal.fire({
+              title: 'Error',
+              text: 'No se pudo modificar  el proveedor',
+              icon: 'error',
+              confirmButtonText: 'Aceptar',
+            });
+          },
+        });
+      } else{
+         this.formulario.markAllAsTouched();
+
+         return;
+      }
+
+
     }
   }
-
-  loadLoadProveedor(): void{
+  /*El metodo loadPreveedor carga con el ngOnInit por defecto pero valida si biene parametro en la url
+  si viene el parametro es porque se esta editando el proveedor y se carga el formulario con los datos del proveedor
+  */
+  loadProveedor(): void{
     this.activatedRoute.params.subscribe((params) => {
       this.proveeedorId = params['id'];
-      this.editando = true;
-      if(this.proveeedorId!=""){
+      console.log("editando: ",this.editando);
+
+      if(this.proveeedorId){
+        console.log("proveedorID", this.proveeedorId)
+        this.editando = true;
+        console.log("editando si ya esta el id: ",this.editando);
         this.proveedoresService.getProveedorByid(this.proveeedorId).subscribe({
           next: (proveedor) => {
             console.log("traidda del proveedor",proveedor);
@@ -88,6 +126,8 @@ export class FormProveedor {
             console.error(err);
           },
         });   
+      } else{
+        this.editando = false;
       }
     });
 
