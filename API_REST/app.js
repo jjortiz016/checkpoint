@@ -10,6 +10,7 @@ app.set('port', process.env.PORT || port);
 
 app.use(morgan('dev'));
 app.use(express.json()); // metodo que convierte el codigo  para que el servidor entienda el formato que bien del cliente
+app.use(express.urlencoded({ extended: true })); // <-- REQUERIDO: Lee datos de formularios
 app.use(cors({origin: 'http://localhost:4200'}));
 
 //rutas de globales de nuestro 

@@ -1,0 +1,13 @@
+/* Asegura que el cuerpo y el contenedor raíz ocupen toda la pantalla */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* El componente principal o la estructura que envuelve todo */
+/* Si usas PrincipalLayout, aplica esto a su contenedor principal */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

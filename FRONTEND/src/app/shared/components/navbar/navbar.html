@@ -1,16 +1,15 @@
-<nav>
-  <div class="nav-wrapper">
-    <a
-      href="#!"
-      class="brand-logo left"
-      style="display: flex; align-items: center; height: 100%; padding-left: 20px"
-    >
-      <img src="images/logo_solo_letras.png" alt="Logo" width="150" />
-    </a>
-    <ul id="nav-mobile" class="right hide-on-med-and-down">
-      <li><a href="#">Proveedores</a></li>
-      <li><a href="#">Components</a></li>
-      <li><a href="#">JavaScript</a></li>
-    </ul>
-  </div>
-</nav>
+<nav class="green lighten-2" role="navigation">
+    <div class="nav-wrapper container"><a id="logo-container" href="#" class="brand-logo"><img src="images/logo_solo_letras.png" alt="Logo" width="150" /></a>
+      <ul class="right hide-on-med-and-down">
+        
+        <li routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><a  routerLink="/" >Principal</a></li>
+        <li routerLinkActive="active"><a  routerLink="/proveedores" >Proveedores</a></li>
+      </ul>
+
+      <ul id="nav-mobile" class="sidenav">
+        <li><a routerLink="/">Principal</a></li>
+        <li><a routerLink="/proveedores">Proveedores</a></li>
+      </ul>
+      <a href="#" data-target="nav-mobile" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    </div>
+  </nav>
