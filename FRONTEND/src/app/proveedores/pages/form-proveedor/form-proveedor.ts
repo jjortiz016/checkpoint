@@ -5,6 +5,7 @@ import { Proveedor } from '../../interfaces/proveedor-inteface';
 import { ProveedoresService } from '../../services/proveedores-service';
 import Swal from 'sweetalert2';
 
+declare var M: any; //línea para que TypeScript reconozca Materialize y no se monte los labels
 @Component({
   selector: 'app-form-proveedor',
   imports: [RouterLink, ReactiveFormsModule],
@@ -15,6 +16,7 @@ export class FormProveedor {
   formulario: FormGroup;
   editando = false;
  proveeedorId: string = '';
+
 
   constructor(
     private fb: FormBuilder,
@@ -121,6 +123,16 @@ export class FormProveedor {
           next: (proveedor) => {
             console.log("traidda del proveedor",proveedor);
             this.formulario.patchValue(proveedor);
+             // <--- EL SIGUIENTE BLOQUE ES PARA QUE NO SE REMONTEN LOS LABELS DE MATERIALIZE sw --->
+            setTimeout(() => {
+              if (typeof M !== 'undefined') {
+                M.updateTextFields();
+                /*La función M.updateTextFields() busca todos los campos de texto en la vista actual. Si detecta que un input tiene valor, 
+                le añade automáticamente la clase active a su respectivo <label>, haciendo que se desplace hacia la parte superior correctamente 
+                sin que el usuario tenga que hacer clic sobre ellos.*/
+              }
+            }, 100);
+
           },
           error: (err) => {
             console.error(err);
