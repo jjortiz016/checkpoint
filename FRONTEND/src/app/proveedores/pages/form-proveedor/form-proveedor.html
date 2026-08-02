@@ -1,0 +1,130 @@
+<div class="container section" style="margin-top: 50px">
+  <div>
+    <h2 class="green-text">Datos del proveedor</h2>
+  </div>
+  <div class="row">
+    <form [formGroup]="formulario" (ngSubmit)="saveProveedor()" class="col s12">
+      <div class="row">
+        <div class="input-field col s4">
+          <input id="codigo" type="text" class="validate" formControlName="codigo" />
+          @if (formulario.get('codigo')?.invalid && formulario.get('codigo')?.touched) {
+            <!-- <small class="text-danger"> El código es obligatorio. </small> -->
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              El código es obligatorio.
+            </div>
+          }
+          <label for="codigo">Codigo</label>
+        </div>
+        <div class="input-field col s8">
+          <input
+            id="nombreComercial"
+            type="text"
+            class="validate"
+            formControlName="nombreComercial"
+          />
+          @if (formulario.get('nombreComercial')?.invalid && formulario.get('nombreComercial')?.touched) {
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              El nombre comercial es obligatorio.
+            </div>
+          }
+          <label for="nombreComercial">Nombre Comercial</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="input-field col s8">
+          <input id="nit" type="text" class="validate" formControlName="nit" />
+          @if (formulario.get('nit')?.invalid && formulario.get('nit')?.touched) {
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              El NIT es obligatorio.
+            </div>
+          }
+          <label for="nit">Nit</label>
+        </div>
+        <div class="input-field col s4">
+          <input
+            id="digito_verificacion"
+            type="text"
+            class="validate"
+            formControlName="digito_verificacion"
+          />
+          <label for="digito_verificacion">Digito Verificacion</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field col s12">
+          <input id="direccion" type="text" class="validate" formControlName="direccion" />
+          @if (formulario.get('direccion')?.invalid && formulario.get('direccion')?.touched) {
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              La dirección es obligatoria.
+            </div>
+          }
+          <label for="direccion">Dirección</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field col s4">
+          <input id="telefono" type="text" class="validate" formControlName="telefono" />
+          @if (formulario.get('telefono')?.invalid && formulario.get('telefono')?.touched) {
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              El teléfono es obligatorio.
+            </div>
+          }
+          <label for="telefono">Teléfono</label>
+        </div>
+
+        <div class="input-field col s8">
+          <input id="email_inline" type="email" class="validate" formControlName="email" />
+          @if (formulario.get('email')?.errors?.['required'] && formulario.get('email')?.touched) {
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              El email es obligatorio.
+            </div>
+          }
+
+          @if (formulario.get('email')?.errors?.['email'] && formulario.get('email')?.touched) {
+            <div class="card-panel red lighten-3 white-text text-darken-2">
+              El formato del correo es incorrecto.
+            </div>
+          }
+          <label for="email_inline">Email</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field col s12">
+          <input
+            id="contacto_proveedor"
+            type="text"
+            class="validate"
+            formControlName="contactoProveedor"
+          />
+          <label for="contacto_proveedor">Nombre del contacto del proveedor</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field col s12">
+          <input
+            id="actividad_economica"
+            type="text"
+            class="validate"
+            formControlName="ActividadEconomica"
+          />
+          <label for="actividad_economica">Actividad Economica</label>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" [routerLink]="['/proveedores']" class="btn green" name="action">
+          Cancelar
+          <i class="material-icons left">arrow_back</i>
+        </button>
+        <button class="btn blue darken-2" type="submit" name="action">
+          {{editando ? 'Modificar' : 'Crear'  }}
+          <i class="material-icons right">done_all</i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
