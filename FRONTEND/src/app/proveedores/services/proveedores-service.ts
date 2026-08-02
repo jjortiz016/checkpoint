@@ -23,8 +23,9 @@ private httpHeaders = new HttpHeaders({'Content-Type': 'application/json'});
     return this.http.post(`${this.apiUrl}/api/proveedores`, data, { headers: this.httpHeaders });
   }
 
-  updateProveedor(id:string, data:Proveedor){
-    return this.http.put(`${this.apiUrl}/api/proveedores/${id}`, data, { headers: this.httpHeaders });
+  updateProveedor(id:string, data:Proveedor): Observable<Proveedor>{
+  
+    return this.http.put<Proveedor>(`${this.apiUrl}/api/proveedores/${id}`, data, { headers: this.httpHeaders });
   }
 
   deleteProveedor(id:string){
