@@ -36,15 +36,21 @@
             <button class="btn blue darken-2 btn-small" [routerLink]="['form-proveedor', prov._id]">
               <i class="material-icons">edit</i>
             </button>
-            <button class="btn teal darken-2 btn-small">
+            <!-- <button class="btn teal darken-2 btn-small">
               <i class="material-icons">visibility</i>
-            </button>
+            </button> -->
             <button class="btn red darken-2 btn-small" (click)="deleteProveedor(prov)">
               <i class="material-icons">delete</i>
             </button>
           </div>
         </td>
       </tr>
+      @if (proveedores.length === 0) {
+      <tr>
+        <td colspan="5" class="text-center">No hay proveedores registrados</td>
+      </tr>
+    }
     </tbody>
   </table>
+  
 </div>
