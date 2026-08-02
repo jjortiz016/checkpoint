@@ -25,6 +25,7 @@
 
     <tbody>
       <tr *ngFor="let prov of proveedores">
+        <td hidden>{{ prov._id }}</td>
         <td>{{ prov.codigo }}</td>
         <td>{{ prov.nombreComercial }}</td>
         <td>{{ prov.nit }}-{{ prov.digito_verificacion }}</td>
@@ -38,7 +39,7 @@
             <button class="btn teal darken-2 btn-small">
               <i class="material-icons">visibility</i>
             </button>
-            <button class="btn red darken-2 btn-small">
+            <button class="btn red darken-2 btn-small" (click)="deleteProveedor(prov)">
               <i class="material-icons">delete</i>
             </button>
           </div>
