@@ -21,6 +21,7 @@ morgan
 nodemon
 
 ## 📦 Clonar el repositorio
+```bash
 git clone https://github.com/jjortiz016/checkpoint.git
 cd checkpoint
 
