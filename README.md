@@ -21,7 +21,7 @@ morgan
 nodemon
 
 ## 📦 Clonar el repositorio
-```bash
+
 git clone https://github.com/jjortiz016/checkpoint.git
 cd checkpoint
 
@@ -46,7 +46,7 @@ npm install
 ng serve
 
 ## ⚙️ Estructura del Proyecto (API REST)
-
+```bash
 API_REST/
 ├── controllers/                # Controladores de la API
 │   └── proveedor.controller.js
@@ -63,13 +63,13 @@ API_REST/
 ├── package-lock.json           # Versión exacta de dependencias instaladas
 └── README.md                   # Documentación del proyecto
 
-
+```
 ## Depndencia utilizadas en Angular
 sweetalert2
 
 
 ## 📂 Estructura del Proyecto (Frontend Angular)
-
+```bash
 src/
 ├── app/
 │   ├── proveedores/
@@ -108,7 +108,7 @@ src/
 │   ├── app.html
 │   └── app.routes.ts
 
-
+```
 ## Rutas para prueba de POSTMAN
 ### Crear proveedor
  metodo POST http://localhost:3000/api/proveedores
