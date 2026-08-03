@@ -114,6 +114,7 @@ src/
  metodo POST http://localhost:3000/api/proveedores
  
  ejemplo:
+ ```bash
 
   {
     "codigo": "PROV-006",
@@ -126,7 +127,7 @@ src/
     "contactoProveedor": "Diana Carolina Vélez",
     "ActividadEconomica": "1410"
   }
- 
+```
 ### Consultar proveedores
  metodo GET http://localhost:3000/api/proveedores
 
@@ -141,7 +142,7 @@ Metodo PUT http://localhost:3000/api/proveedores/:id
 
 Ejemplo:
 http://localhost:3000/api/proveedores/6a0a186d025b7b44d5eca163
-
+```bash
 {
         "codigo": "PROV-004",
         "nombreComercial": "Comercializadora multialimentos LTDA",
@@ -153,3 +154,4 @@ http://localhost:3000/api/proveedores/6a0a186d025b7b44d5eca163
         "contactoProveedor": "Martha Lucía Bermudez",
         "ActividadEconomica": "4631"
     }
+```
